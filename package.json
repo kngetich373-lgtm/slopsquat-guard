@@ -4,6 +4,14 @@
   "description": "Defend against slopsquatting — malicious npm packages registered under names AI coding agents commonly hallucinate.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kngetich373-lgtm/slopsquat-guard.git"
+  },
+  "homepage": "https://github.com/kngetich373-lgtm/slopsquat-guard#readme",
+  "bugs": {
+    "url": "https://github.com/kngetich373-lgtm/slopsquat-guard/issues"
+  },
   "bin": {
     "slopsquat-guard": "bin/cli.js",
     "slopsquat-guard-mcp": "bin/mcp.js"

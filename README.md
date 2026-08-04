@@ -1,6 +1,6 @@
 # slopsquat-guard
 
-[![Tests](https://github.com/<owner>/<repo>/actions/workflows/test.yml/badge.svg)](https://github.com/<owner>/<repo>/actions/workflows/test.yml)
+[![Tests](https://github.com/kngetich373-lgtm/slopsquat-guard/actions/workflows/test.yml/badge.svg)](https://github.com/kngetich373-lgtm/slopsquat-guard/actions/workflows/test.yml)
 
 Defend against **slopsquatting** — the practice of registering malicious
 packages under names that AI coding agents commonly hallucinate. The guard
