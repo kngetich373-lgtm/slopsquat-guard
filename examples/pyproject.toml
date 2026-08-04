@@ -1,0 +1,28 @@
+# Fixture for demoing slopsquat-guard's pip support via pyproject.toml:
+# real packages, one nonexistent name, and one mashup-style fake name
+# (mirrors the mix in examples/package.json and examples/requirements.txt).
+#
+# Exercises both supported dependency schemas: PEP 621 [project.dependencies]
+# and Poetry's [tool.poetry.dependencies].
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slopsquat-guard-demo"
+version = "0.0.0"
+description = "Fixture for demoing slopsquat-guard pip support."
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31.0",
+    "numpy==1.24.3",
+    'importlib-metadata; python_version < "3.12"',
+    "totally-fake-pypi-pkg-9f2a",
+]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+click = "^8.1.7"
+flask = { version = "^3.0", extras = ["async"] }
+mashup-numpy-requests = "^0.1.0"

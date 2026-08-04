@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+#
+# slopsquat-guard pre-commit hook
+#
+# Runs `slopsquat-guard scan package.json` whenever package.json is part of
+# the commit's staged changes, and blocks the commit (non-zero exit) on any
+# CRITICAL result. Skips entirely when package.json is not staged so
+# unrelated commits stay fast.
+#
+# Installed via: slopsquat-guard init-hooks
+#
+# Bypass consciously with: git commit --no-verify
+
+set -u
+
+repo_root="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$repo_root" || exit 1
+
+# Locate the guard binary: on PATH, or in the repo's node_modules.
+if command -v slopsquat-guard >/dev/null 2>&1; then
+  guard=slopsquat-guard
+elif [ -x "$repo_root/node_modules/.bin/slopsquat-guard" ]; then
+  guard="$repo_root/node_modules/.bin/slopsquat-guard"
+else
+  echo "slopsquat-guard: pre-commit: 'slopsquat-guard' not found on PATH or in node_modules/.bin — skipping scan." >&2
+  exit 0
+fi
+
+# Only scan when package.json (at the repo root or nested) is staged.
+if ! git diff --cached --name-only --diff-filter=ACM | grep -Eq '(^|/)package\.json$'; then
+  exit 0
+fi
+
+echo "slopsquat-guard: pre-commit: package.json is staged — scanning for slopsquatted dependencies..."
+if ! "$guard" scan package.json; then
+  echo "slopsquat-guard: pre-commit: commit blocked — CRITICAL slopsquatting signals found in the staged package.json." >&2
+  echo "slopsquat-guard: pre-commit: fix the flagged packages, or bypass consciously with: git commit --no-verify" >&2
+  exit 1
+fi
+
+exit 0

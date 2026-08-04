@@ -1,0 +1,32 @@
+{
+  "name": "slopsquat-guard",
+  "version": "0.1.0",
+  "description": "Defend against slopsquatting — malicious npm packages registered under names AI coding agents commonly hallucinate.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "slopsquat-guard": "bin/cli.js",
+    "slopsquat-guard-mcp": "bin/mcp.js"
+  },
+  "main": "src/scanner.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "npm",
+    "security",
+    "supply-chain",
+    "slopsquatting",
+    "typosquatting",
+    "cli"
+  ],
+  "dependencies": {
+    "@iarna/toml": "^2.2.5",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "commander": "^12.1.0",
+    "zod": "^3.25.76"
+  }
+}

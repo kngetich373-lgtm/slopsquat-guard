@@ -1,0 +1,16 @@
+{
+  "name": "slopsquat-guard-demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Fixture for demoing slopsquat-guard: some real dependencies, one name that does not exist on npm, and one mashup-style fake name.",
+  "dependencies": {
+    "express": "^4.19.2",
+    "left-pad": "^1.3.0"
+  },
+  "devDependencies": {
+    "imaginary-http-framework": "^1.0.0"
+  },
+  "optionalDependencies": {
+    "react-codeshift": "^0.9.0"
+  }
+}

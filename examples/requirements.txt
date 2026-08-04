@@ -1,0 +1,15 @@
+# Fixture for demoing slopsquat-guard's pip support: some real package
+# names, one name that does not exist on PyPI, and one mashup-style fake
+# name (mirrors the mix in examples/package.json).
+#
+# Also exercises the parser's supported line forms: plain names, ==/>=/~=
+# specifiers, and extras ("package[extra]").
+
+requests==2.31.0
+numpy>=1.24.3
+click~=8.1.7
+flask[async]>=3.0
+pytz                     # plain name, no version specifier
+totally-fake-pypi-pkg-9f2a
+ 
+mashup-numpy-requests>=0.1  # echoes both numpy and requests
